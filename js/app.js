@@ -63,8 +63,13 @@ const Game = {
     this.el["btn-restart"].addEventListener("click", () => this.restart());
     this.el["btn-play-again"].addEventListener("click", () => this.restart());
 
-    // The code is filled in automatically, so the box is read-only
-    this.el["code-input"].readOnly = true;
+    // The code is filled in automatically, but the team can also edit it
+    this.el["code-input"].readOnly = false;
+
+    // Pressing Enter in the keypad also submits the code
+    this.el["code-input"].addEventListener("keydown", (event) => {
+      if (event.key === "Enter") this.submitCode();
+    });
 
     // If an answer changes while the keypad is open, refresh the code
     const challenge = this.el["room-challenge"];
@@ -182,6 +187,13 @@ const Game = {
   /* ==========================================================
      CODE ENTRY
      ========================================================== */
+
+       setCodeMessage(text, type) {
+    const msg = this.el["code-message"];
+    msg.textContent = text;
+    msg.classList.remove("error", "success");
+    if (type) msg.classList.add(type);
+  },
   /* Build the code from the team's current answers.
      Rooms 3 and 4 will provide their own getCode(). Rooms 1, 2 and 5
      use this default: the selected letter of each question card
