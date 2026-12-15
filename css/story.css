@@ -536,3 +536,26 @@
     animation: none;
   }
 }
+
+
+/* ==========================================================
+   IMAGE CHARACTERS (replaces the CSS-drawn ones)
+   ========================================================== */
+.character-art::before,
+.character-art::after {
+  display: none;
+}
+
+.character-art {
+  width: 130px;
+  height: 195px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: bottom center;
+}
+
+.character[data-character="nour"]    .character-art { background-image: url("../assets/characters/nour.png"); }
+.character[data-character="joumana"] .character-art { background-image: url("../assets/characters/joumana.png"); }
+.character[data-character="noureen"] .character-art { background-image: url("../assets/characters/noureen.png"); }
+.character[data-character="nadeen"]  .character-art { background-image: url("../assets/characters/nadeen.png"); }
+.character[data-character="nada"]    .character-art { background-image: url("../assets/characters/nada.png"); }
