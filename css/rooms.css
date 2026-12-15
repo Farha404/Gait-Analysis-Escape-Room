@@ -1,0 +1,494 @@
+/* ==========================================================
+   rooms.css - Styles for the five room challenges and keypad
+   ========================================================== */
+
+/* ---------- Room layout ---------- */
+#screen-room {
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.room-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  padding-bottom: 40px;
+}
+
+.room-header {
+  margin-bottom: 20px;
+  padding: 20px 24px;
+  background: var(--bg-panel);
+  border: 2px solid var(--border-color);
+  border-left: 6px solid var(--accent-blue);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.room-number {
+  display: inline-block;
+  padding: 3px 14px;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: 20px;
+  background: var(--accent-blue);
+  color: #fff;
+}
+
+.room-title {
+  font-size: 1.8rem;
+  margin-bottom: 6px;
+}
+
+.room-instructions {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+/* ---------- Challenge area ---------- */
+#room-challenge {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* After "Finish Challenge" the answers are locked (room JS adds .locked) */
+#room-challenge.locked {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* ---------- Question card (Rooms 1, 2, 5) ---------- */
+.question-card {
+  padding: 18px 22px;
+  background: var(--bg-panel);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius);
+}
+
+.question-number {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-teal);
+}
+
+.question-text {
+  margin-bottom: 14px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* ---------- Multiple-choice options ---------- */
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  text-align: left;
+  font-family: inherit;
+  font-size: 1.02rem;
+  color: var(--text-main);
+  background: var(--bg-panel-light);
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.option-btn:hover {
+  border-color: var(--accent-blue);
+  transform: translateX(3px);
+}
+
+.option-btn:focus-visible {
+  outline: 3px solid var(--warning-yellow);
+  outline-offset: 2px;
+}
+
+.option-letter {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  font-weight: 800;
+  border-radius: 50%;
+  background: var(--bg-dark);
+  color: var(--accent-teal);
+}
+
+/* Selected answer: neutral blue only (no right/wrong colors) */
+.option-btn.selected {
+  background: rgba(58, 160, 255, 0.22);
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 2px rgba(58, 160, 255, 0.35);
+}
+
+.option-btn.selected .option-letter {
+  background: var(--accent-blue);
+  color: #fff;
+}
+
+/* ---------- True / False buttons (Room 2) ---------- */
+.tf-buttons {
+  display: flex;
+  gap: 14px;
+}
+
+.tf-btn {
+  flex: 1;
+  padding: 14px;
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--text-main);
+  background: var(--bg-panel-light);
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.tf-btn:hover {
+  border-color: var(--accent-blue);
+  transform: translateY(-2px);
+}
+
+.tf-btn:focus-visible {
+  outline: 3px solid var(--warning-yellow);
+  outline-offset: 2px;
+}
+
+.tf-btn.selected {
+  background: rgba(58, 160, 255, 0.22);
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 2px rgba(58, 160, 255, 0.35);
+}
+
+/* ==========================================================
+   ROOM 3 - Ordering list (drag and drop)
+   ========================================================== */
+.order-help {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  background: var(--bg-panel);
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  cursor: grab;
+  user-select: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.order-item:hover {
+  border-color: var(--accent-blue);
+}
+
+.order-position {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  font-weight: 800;
+  border-radius: 50%;
+  background: var(--accent-blue);
+  color: #fff;
+}
+
+.order-grip {
+  flex: 0 0 auto;
+  color: var(--text-muted);
+  font-size: 1.3rem;
+  letter-spacing: -2px;
+}
+
+.order-label {
+  flex: 1;
+}
+
+/* Up / down buttons (for people who prefer not to drag) */
+.order-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.order-move {
+  width: 34px;
+  height: 34px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text-main);
+  background: var(--bg-panel-light);
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.order-move:hover {
+  border-color: var(--accent-blue);
+}
+
+.order-move:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Drag states (room3.js adds these classes) */
+.order-item.dragging {
+  opacity: 0.45;
+  cursor: grabbing;
+}
+
+.order-item.drag-over {
+  border-color: var(--warning-yellow);
+  background: rgba(255, 201, 51, 0.12);
+}
+
+/* ==========================================================
+   ROOM 4 - Matching rows
+   ========================================================== */
+.match-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.match-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  background: var(--bg-panel);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius);
+}
+
+.match-item {
+  flex: 1;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.match-select {
+  flex: 0 0 220px;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 1.05rem;
+  color: var(--text-main);
+  background: var(--bg-dark);
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  cursor: pointer;
+  outline: none;
+}
+
+.match-select:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(58, 160, 255, 0.3);
+}
+
+/* ==========================================================
+   FINISH BUTTON AREA
+   ========================================================== */
+.room-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+}
+
+/* ==========================================================
+   KEYPAD (code entry)
+   ========================================================== */
+#code-panel {
+  margin-top: 24px;
+  padding: 24px;
+  text-align: center;
+  background: #0d1a14;
+  border: 3px solid var(--accent-teal);
+  border-radius: 16px;
+  box-shadow: 0 0 28px rgba(46, 211, 198, 0.3);
+  animation: keypadIn 0.4s ease;
+}
+
+@keyframes keypadIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+#code-panel h3 {
+  font-size: 1.5rem;
+  margin-bottom: 6px;
+  color: var(--accent-teal);
+}
+
+.code-help {
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+#code-input {
+  max-width: 360px;
+  margin: 0 auto;
+  text-align: center;
+  font-family: "Courier New", monospace;
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  background: #050b08;
+  border-color: var(--accent-teal);
+}
+
+.code-message {
+  min-height: 1.6em;
+  margin: 12px 0;
+  font-weight: 700;
+}
+
+.code-message.error {
+  color: var(--danger-red);
+}
+
+.code-message.success {
+  color: var(--success-green);
+}
+
+/* Wrong code: the panel shakes (app/room JS adds .wrong briefly) */
+#code-panel.wrong {
+  animation: wrongShake 0.5s ease;
+  border-color: var(--danger-red);
+  box-shadow: 0 0 28px rgba(255, 59, 78, 0.45);
+}
+
+@keyframes wrongShake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-10px); }
+  40%      { transform: translateX(10px); }
+  60%      { transform: translateX(-8px); }
+  80%      { transform: translateX(8px); }
+}
+
+/* ==========================================================
+   UNLOCK OVERLAY (door unlocked animation)
+   ========================================================== */
+#unlock-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 20, 8, 0.82);
+}
+
+#unlock-overlay.hidden {
+  display: none;
+}
+
+.unlock-box {
+  padding: 36px 56px;
+  text-align: center;
+  background: #06210f;
+  border: 4px solid var(--success-green);
+  border-radius: 20px;
+  box-shadow: 0 0 50px rgba(46, 230, 107, 0.6);
+  animation: unlockPop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.unlock-icon {
+  font-size: 4.5rem;
+  animation: unlockSpin 0.8s ease;
+}
+
+#unlock-text {
+  margin-top: 10px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--success-green);
+}
+
+@keyframes unlockPop {
+  from { transform: scale(0.6); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+@keyframes unlockSpin {
+  from { transform: rotate(-25deg) scale(0.7); }
+  to   { transform: rotate(0) scale(1); }
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 700px) {
+  .room-title {
+    font-size: 1.4rem;
+  }
+
+  .match-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .match-select {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .tf-buttons {
+    flex-direction: column;
+  }
+
+  #code-input {
+    font-size: 1.4rem;
+    letter-spacing: 0.2em;
+  }
+
+  .unlock-box {
+    padding: 28px 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #code-panel,
+  #code-panel.wrong,
+  .unlock-box,
+  .unlock-icon {
+    animation: none;
+  }
+}

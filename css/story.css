@@ -1,0 +1,538 @@
+/* ==========================================================
+   story.css - Story screen: stage, characters, effects, dialogue
+   ========================================================== */
+
+/* ---------- The stage (lab scene) ---------- */
+#screen-story {
+  padding: 16px;
+}
+
+#story-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  height: min(82vh, 680px);
+  min-height: 540px;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 2px solid var(--border-color);
+  box-shadow: var(--shadow);
+  background:
+    linear-gradient(180deg, transparent 0 66%, #42507a 66% 67.5%, #2b3550 67.5% 100%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 90px),
+    linear-gradient(180deg, #c9d9ea, #9fb6cf 66%);
+}
+
+/* Screen shake (story.js adds .shake briefly when doors lock) */
+#story-stage.shake {
+  animation: stageShake 0.5s ease;
+}
+
+@keyframes stageShake {
+  0%, 100% { transform: translate(0, 0); }
+  20%      { transform: translate(-6px, 3px); }
+  40%      { transform: translate(6px, -3px); }
+  60%      { transform: translate(-4px, 2px); }
+  80%      { transform: translate(4px, -2px); }
+}
+
+/* ---------- Scene title (top-left) ---------- */
+#story-scene-title {
+  position: absolute;
+  z-index: 6;
+  top: 14px;
+  left: 16px;
+  padding: 6px 14px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  border-radius: 20px;
+  background: rgba(10, 16, 30, 0.85);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+}
+
+#story-scene-title:empty {
+  display: none;
+}
+
+/* ==========================================================
+   EFFECT LAYERS
+   story.js adds the class "on" (or "locked"/"open") to switch them.
+   ========================================================== */
+.fx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+/* Lights out */
+#fx-blackout {
+  z-index: 3;
+  background: #000;
+}
+#fx-blackout.on {
+  opacity: 0.88;
+}
+
+/* Red alert */
+#fx-red-alert {
+  z-index: 4;
+  background: radial-gradient(circle at 50% 40%, rgba(255, 0, 30, 0.12), rgba(255, 0, 30, 0.5));
+}
+#fx-red-alert.on {
+  opacity: 1;
+  animation: alarmPulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes alarmPulse {
+  from { opacity: 0.45; }
+  to   { opacity: 1; }
+}
+
+/* Green success */
+#fx-green {
+  z-index: 4;
+  background: radial-gradient(circle at 50% 40%, rgba(46, 230, 107, 0.12), rgba(46, 230, 107, 0.42));
+}
+#fx-green.on {
+  opacity: 1;
+}
+
+/* ---------- Doors (behind the characters) ---------- */
+#fx-doors {
+  z-index: 1;
+  bottom: auto;
+  height: 66%;
+}
+
+/* Doorway frame */
+#fx-doors::before {
+  content: "";
+  position: absolute;
+  top: 6%;
+  bottom: 0;
+  left: 27%;
+  width: 46%;
+  background: #0e1424;
+  border: 6px solid #55627f;
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+}
+
+#fx-doors.visible,
+#fx-doors.locked,
+#fx-doors.open {
+  opacity: 1;
+}
+
+.door {
+  position: absolute;
+  top: 6%;
+  bottom: 0;
+  width: 22%;
+  background:
+    linear-gradient(#7d8aa6, #7d8aa6) 50% 22% / 46% 26% no-repeat,
+    linear-gradient(180deg, #a9b5cc, #77839f);
+  border: 3px solid #4a5673;
+  transition: transform 0.9s cubic-bezier(0.6, 0, 0.3, 1);
+}
+
+.door-left {
+  right: 50%;
+  transform: translateX(-90%);
+}
+
+.door-right {
+  left: 50%;
+  transform: translateX(90%);
+}
+
+#fx-doors.locked .door-left,
+#fx-doors.locked .door-right {
+  transform: translateX(0);
+}
+
+.door-lock-label {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  transform: translate(-50%, -50%);
+  padding: 6px 18px;
+  font-weight: 900;
+  letter-spacing: 0.25em;
+  color: var(--danger-red);
+  background: rgba(0, 0, 0, 0.7);
+  border: 3px solid var(--danger-red);
+  border-radius: 6px;
+  opacity: 0;
+}
+
+#fx-doors.locked .door-lock-label {
+  opacity: 1;
+  animation: lockBlink 1s steps(2, start) infinite;
+}
+
+@keyframes lockBlink {
+  to { opacity: 0.3; }
+}
+
+/* ==========================================================
+   DOCTOR'S COMPUTER SCREEN
+   ========================================================== */
+#doctor-panel {
+  position: absolute;
+  z-index: 6;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(600px, 92%);
+  padding: 16px 20px 18px;
+  text-align: center;
+  background: #1a0509;
+  border: 4px solid #3a3f52;
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 6px #232838,
+    0 0 30px rgba(255, 59, 78, 0.7),
+    inset 0 0 40px rgba(255, 59, 78, 0.25);
+  animation: monitorFlicker 3s infinite;
+}
+
+#doctor-text {
+  font-family: "Courier New", monospace;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #ff8a96;
+  white-space: pre-line;
+}
+
+/* Used for the final doctor message (green screen) */
+#doctor-panel.success {
+  background: #04160b;
+  box-shadow:
+    0 0 0 6px #232838,
+    0 0 30px rgba(46, 230, 107, 0.7),
+    inset 0 0 40px rgba(46, 230, 107, 0.25);
+  animation: none;
+}
+
+#doctor-panel.success #doctor-text {
+  color: #8dffb5;
+}
+
+#doctor-panel.success .doctor-label {
+  background: rgba(46, 230, 107, 0.15);
+  color: var(--success-green);
+  border-color: var(--success-green);
+}
+
+@keyframes monitorFlicker {
+  0%, 100% { opacity: 1; }
+  92%      { opacity: 1; }
+  94%      { opacity: 0.75; }
+  96%      { opacity: 1; }
+  98%      { opacity: 0.85; }
+}
+
+/* ==========================================================
+   CHARACTERS
+   ========================================================== */
+#story-characters {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 152px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(8px, 3vw, 40px);
+}
+
+.character {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.25s ease, opacity 0.25s ease, filter 0.25s ease;
+
+  /* Default look (each character overrides some of these below) */
+  --skin: #e8b88f;
+  --hair: #2a1810;
+  --scrub: #3a9bb0;
+  --hijab: transparent;
+  --hijab-trim: transparent;
+  --drape: transparent;
+  --drape-shine: transparent;
+  --pin: transparent;
+  --strand: transparent;
+}
+
+/* Speaker highlight (story.js: add "speaking" to the character who talks,
+   and "has-speaker" to #story-characters) */
+.character.speaking {
+  transform: translateY(-8px) scale(1.07);
+  filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.6));
+}
+
+#story-characters.has-speaker .character:not(.speaking) {
+  opacity: 0.55;
+  filter: brightness(0.75);
+}
+
+.character-name {
+  margin-top: 6px;
+  padding: 3px 12px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  border-radius: 20px;
+  background: rgba(10, 16, 30, 0.85);
+  color: var(--text-main);
+}
+
+/* ---------- Drawing a character with CSS ---------- */
+.character-art {
+  position: relative;
+  width: 110px;
+  height: 200px;
+  isolation: isolate;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.4));
+  animation: idleBob 3s ease-in-out infinite;
+}
+
+.character:nth-child(2) .character-art { animation-delay: -0.6s; }
+.character:nth-child(3) .character-art { animation-delay: -1.2s; }
+.character:nth-child(4) .character-art { animation-delay: -1.8s; }
+.character:nth-child(5) .character-art { animation-delay: -2.4s; }
+
+@keyframes idleBob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+/* Scared shaking (story.js may add "scared" to a character) */
+.character.scared .character-art {
+  animation: scaredShake 0.3s linear infinite;
+}
+
+@keyframes scaredShake {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-3px); }
+  75%      { transform: translateX(3px); }
+}
+
+/* HEAD (with brown eyes, blush and smile) */
+.character-art::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  left: 50%;
+  width: 62px;
+  height: 72px;
+  margin-left: -31px;
+  border-radius: 50% 50% 46% 46% / 52% 52% 48% 48%;
+  background:
+    radial-gradient(circle at 36% 52%, #5a3216 0 3.2px, transparent 3.6px),
+    radial-gradient(circle at 64% 52%, #5a3216 0 3.2px, transparent 3.6px),
+    radial-gradient(circle at 36% 52%, #ffffff 0 6px, transparent 6.5px),
+    radial-gradient(circle at 64% 52%, #ffffff 0 6px, transparent 6.5px),
+    radial-gradient(circle at 22% 70%, rgba(255, 120, 120, 0.35) 0 6px, transparent 7px),
+    radial-gradient(circle at 78% 70%, rgba(255, 120, 120, 0.35) 0 6px, transparent 7px),
+    radial-gradient(ellipse 7px 3.5px at 50% 80%, #b8473f 0 98%, transparent 100%),
+    var(--skin);
+}
+
+/* BODY (white lab coat; also hijab drape and long hair strands) */
+.character-art::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 50%;
+  width: 104px;
+  height: 112px;
+  margin-left: -52px;
+  border-radius: 46px 46px 10px 10px / 34px 34px 10px 10px;
+  box-shadow:
+    -11px 18px 0 -6px #f3f6fb,
+    11px 18px 0 -6px #f3f6fb;
+  background:
+    /* long hair strands (only Joumana) */
+    linear-gradient(var(--strand), var(--strand)) left 12px top 0 / 14px 78px no-repeat,
+    linear-gradient(var(--strand), var(--strand)) right 12px top 0 / 14px 78px no-repeat,
+    /* hijab brooch + shine + drape (hijab characters) */
+    radial-gradient(circle at 50% 26px, var(--pin) 0 3.5px, transparent 4px),
+    radial-gradient(ellipse 30px 16px at 36% 6px, var(--drape-shine) 0 98%, transparent 100%),
+    radial-gradient(ellipse 46px 32px at 50% 0, var(--drape) 0 98%, transparent 100%),
+    /* neck and scrub neckline */
+    linear-gradient(var(--skin), var(--skin)) 50% 0 / 20px 16px no-repeat,
+    radial-gradient(ellipse 15px 24px at 50% 0, var(--scrub) 0 98%, transparent 100%),
+    /* coat details */
+    linear-gradient(90deg, transparent 49%, #c9d3e3 49% 51%, transparent 51%),
+    linear-gradient(#e3e9f3, #e3e9f3) 68px 58px / 24px 22px no-repeat,
+    /* white coat */
+    linear-gradient(180deg, #ffffff, #e8eef8);
+}
+
+/* ---------- HIJAB characters: Nour, Noureen, Nadeen ---------- */
+.character[data-character="nour"] .character-art::before,
+.character[data-character="noureen"] .character-art::before,
+.character[data-character="nadeen"] .character-art::before {
+  box-shadow:
+    inset 0 11px 0 -2px var(--hijab),
+    0 0 0 9px var(--hijab),
+    0 15px 0 7px var(--hijab),
+    0 0 0 11px var(--hijab-trim),
+    0 17px 0 9px var(--hijab-trim);
+}
+
+.character[data-character="nour"] {
+  --skin: #e6b48b;
+  --hijab: #c8537a;
+  --hijab-trim: #f2a3bd;
+  --drape: var(--hijab);
+  --drape-shine: rgba(255, 255, 255, 0.22);
+  --pin: #ffd66b;
+}
+
+.character[data-character="noureen"] {
+  --skin: #dba578;
+  --hijab: #6f56c4;
+  --hijab-trim: #a898ec;
+  --drape: var(--hijab);
+  --drape-shine: rgba(255, 255, 255, 0.22);
+  --pin: #ffd66b;
+}
+
+.character[data-character="nadeen"] {
+  --skin: #e8b88f;
+  --hijab: #4a6a8e;
+  --hijab-trim: #7f9fc4;
+  --drape: var(--hijab);
+}
+
+/* ---------- JOUMANA: long straight hair ---------- */
+.character[data-character="joumana"] {
+  --skin: #f0c29d;
+  --hair: #2a1810;
+  --strand: var(--hair);
+}
+
+.character[data-character="joumana"] .character-art::before {
+  box-shadow:
+    inset 0 13px 0 -3px var(--hair),
+    0 0 0 6px var(--hair),
+    0 26px 0 6px var(--hair);
+}
+
+/* ---------- NADA: short straight hair, darker skin ---------- */
+.character[data-character="nada"] {
+  --skin: #9c6238;
+  --hair: #1b130e;
+}
+
+.character[data-character="nada"] .character-art::before {
+  box-shadow:
+    inset 0 13px 0 -2px var(--hair),
+    0 -2px 0 6px var(--hair),
+    0 6px 0 5px var(--hair);
+}
+
+/* ==========================================================
+   DIALOGUE BOX
+   ========================================================== */
+#dialogue-box {
+  position: absolute;
+  z-index: 7;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  min-height: 124px;
+  padding: 24px 150px 16px 22px;
+  background: rgba(10, 16, 30, 0.94);
+  border: 2px solid var(--accent-blue);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+#dialogue-speaker {
+  position: absolute;
+  top: -16px;
+  left: 20px;
+  padding: 4px 16px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  border-radius: 20px;
+  background: var(--accent-blue);
+  color: #fff;
+}
+
+#dialogue-speaker:empty {
+  display: none;
+}
+
+#dialogue-text {
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+#dialogue-text.line-in {
+  animation: lineIn 0.35s ease;
+}
+
+@keyframes lineIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+#btn-story-next {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+}
+
+/* Speaker tag colors (story.js sets data-speaker on #dialogue-box) */
+#dialogue-box[data-speaker="nour"]    #dialogue-speaker { background: #c8537a; }
+#dialogue-box[data-speaker="joumana"] #dialogue-speaker { background: #8a5a3b; }
+#dialogue-box[data-speaker="noureen"] #dialogue-speaker { background: #6f56c4; }
+#dialogue-box[data-speaker="nadeen"]  #dialogue-speaker { background: #4a6a8e; }
+#dialogue-box[data-speaker="nada"]    #dialogue-speaker { background: #9c6238; }
+#dialogue-box[data-speaker="all"]     #dialogue-speaker { background: #2ea36a; }
+#dialogue-box[data-speaker="doctor"]  #dialogue-speaker { background: var(--danger-red); }
+#dialogue-box[data-speaker="narrator"] #dialogue-speaker { background: #55627f; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 760px) {
+  #story-stage {
+    min-height: 600px;
+  }
+
+  #story-characters {
+    transform: scale(0.62);
+    transform-origin: bottom center;
+    bottom: 170px;
+    gap: 0;
+  }
+
+  #dialogue-box {
+    padding-right: 22px;
+    padding-bottom: 60px;
+  }
+
+  #doctor-text {
+    font-size: 0.95rem;
+  }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  .character-art,
+  #fx-red-alert.on,
+  #doctor-panel,
+  #story-stage.shake {
+    animation: none;
+  }
+}

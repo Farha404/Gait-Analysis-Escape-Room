@@ -1,0 +1,383 @@
+/* ==========================================================
+   style.css - Global styles for The Locked Lab
+   ========================================================== */
+
+/* ---------- Color and size variables ---------- */
+:root {
+  --bg-dark: #0b1220;
+  --bg-panel: #15203a;
+  --bg-panel-light: #1f2d4d;
+  --text-main: #f2f6ff;
+  --text-muted: #a9b6d3;
+  --accent-blue: #3aa0ff;
+  --accent-teal: #2ed3c6;
+  --danger-red: #ff3b4e;
+  --success-green: #2ee66b;
+  --warning-yellow: #ffc933;
+  --border-color: #2f426b;
+  --radius: 12px;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Reset ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background: radial-gradient(circle at 50% 20%, #16264a 0%, var(--bg-dark) 70%);
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+#game {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Helper classes (used by JavaScript) ---------- */
+.hidden {
+  display: none !important;
+}
+
+/* ---------- Screens: only the .active one is shown ---------- */
+.screen {
+  display: none;
+  flex: 1;
+  width: 100%;
+  padding: 24px;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen.active {
+  display: flex;
+  animation: screenFade 0.4s ease;
+}
+
+@keyframes screenFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 12px 26px;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  color: #fff;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--warning-yellow);
+  outline-offset: 3px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  filter: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-blue), #2468d6);
+  box-shadow: 0 4px 14px rgba(58, 160, 255, 0.35);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, var(--danger-red), #b3162a);
+  box-shadow: 0 4px 14px rgba(255, 59, 78, 0.35);
+}
+
+.btn-large {
+  font-size: 1.25rem;
+  padding: 16px 42px;
+}
+
+/* ---------- Text inputs ---------- */
+input[type="text"] {
+  width: 100%;
+  font-family: inherit;
+  font-size: 1.15rem;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 2px solid var(--border-color);
+  background: var(--bg-dark);
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="text"]:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(58, 160, 255, 0.3);
+}
+
+.field-label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 8px;
+  text-align: left;
+}
+
+.error-text {
+  color: var(--danger-red);
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+/* ==========================================================
+   HUD (top status bar during the mission)
+   ========================================================== */
+#hud {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  padding: 10px 18px;
+  background: rgba(10, 16, 30, 0.95);
+  border-bottom: 2px solid var(--border-color);
+  box-shadow: var(--shadow);
+}
+
+.hud-item {
+  flex: 1 1 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 10px;
+  background: var(--bg-panel);
+  border-radius: 8px;
+}
+
+.hud-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.hud-value {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.hud-timer-box .hud-value {
+  font-size: 1.6rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-teal);
+}
+
+/* JavaScript adds this class when time is running low */
+.hud-timer-box.warning .hud-value {
+  color: var(--danger-red);
+  animation: timerPulse 1s infinite;
+}
+
+@keyframes timerPulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.45; }
+}
+
+/* ==========================================================
+   WELCOME SCREEN
+   ========================================================== */
+#screen-welcome {
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(58, 160, 255, 0.18), transparent 60%),
+    transparent;
+}
+
+.welcome-content {
+  max-width: 720px;
+}
+
+.game-title {
+  font-size: clamp(2.8rem, 8vw, 5.5rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-shadow: 0 0 24px rgba(58, 160, 255, 0.7);
+}
+
+.game-subtitle {
+  font-size: clamp(1.2rem, 3.5vw, 2rem);
+  font-weight: 600;
+  color: var(--accent-teal);
+  margin-bottom: 20px;
+}
+
+.welcome-tagline {
+  color: var(--text-muted);
+  font-size: 1.15rem;
+  margin-bottom: 36px;
+}
+
+/* ==========================================================
+   TEAM CREATION SCREEN
+   ========================================================== */
+.team-content {
+  width: 100%;
+  max-width: 520px;
+  padding: 32px;
+  text-align: center;
+  background: var(--bg-panel);
+  border: 2px solid var(--border-color);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.team-content h2 {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+.team-content p {
+  color: var(--text-muted);
+  margin-bottom: 22px;
+}
+
+.team-content .btn {
+  margin-top: 24px;
+}
+
+/* ==========================================================
+   DOCTOR LABEL (used in the story and on the Victory screen)
+   ========================================================== */
+.doctor-label {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 12px;
+  margin-bottom: 10px;
+  border-radius: 20px;
+  background: rgba(255, 59, 78, 0.2);
+  color: var(--danger-red);
+  border: 1px solid var(--danger-red);
+}
+
+/* ==========================================================
+   VICTORY and GAME OVER SCREENS
+   ========================================================== */
+.result-content {
+  width: 100%;
+  max-width: 680px;
+  padding: 36px;
+  text-align: center;
+  background: var(--bg-panel);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.result-content h1 {
+  font-size: clamp(2.4rem, 7vw, 4rem);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.result-victory {
+  border: 3px solid var(--success-green);
+  box-shadow: 0 0 40px rgba(46, 230, 107, 0.35);
+}
+
+.result-victory h1 {
+  color: var(--success-green);
+  text-shadow: 0 0 20px rgba(46, 230, 107, 0.7);
+}
+
+.result-gameover {
+  border: 3px solid var(--danger-red);
+  box-shadow: 0 0 40px rgba(255, 59, 78, 0.35);
+}
+
+.result-gameover h1 {
+  color: var(--danger-red);
+  text-shadow: 0 0 20px rgba(255, 59, 78, 0.7);
+}
+
+.result-team,
+.result-score {
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+
+.result-score strong {
+  color: var(--success-green);
+  font-size: 1.8rem;
+}
+
+.doctor-message {
+  margin: 22px 0;
+  padding: 18px;
+  text-align: left;
+  background: var(--bg-dark);
+  border-left: 5px solid var(--success-green);
+  border-radius: 10px;
+}
+
+.doctor-message p {
+  margin-bottom: 8px;
+}
+
+.result-victory .doctor-label {
+  background: rgba(46, 230, 107, 0.15);
+  color: var(--success-green);
+  border-color: var(--success-green);
+}
+
+.result-note {
+  font-size: 1.15rem;
+  margin-bottom: 18px;
+}
+
+.result-reason {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  margin-bottom: 26px;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 700px) {
+  .screen {
+    padding: 14px;
+  }
+
+  .hud-item {
+    flex: 1 1 90px;
+  }
+
+  .team-content,
+  .result-content {
+    padding: 22px;
+  }
+}

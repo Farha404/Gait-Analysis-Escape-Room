@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Locked Lab: Gait Analysis Escape Room</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/story.css">
+  <link rel="stylesheet" href="css/rooms.css">
+</head>
+<body>
+
+  <div id="game">
+
+    <!-- ============ HUD (visible only during the mission) ============ -->
+    <header id="hud" class="hidden">
+      <div class="hud-item">
+        <span class="hud-label">Team</span>
+        <span id="hud-team" class="hud-value">-</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Room</span>
+        <span id="hud-room" class="hud-value">1 / 5</span>
+      </div>
+      <div class="hud-item hud-timer-box">
+        <span class="hud-label">Time Left</span>
+        <span id="hud-timer" class="hud-value">20:00</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Room Points</span>
+        <span id="hud-room-points" class="hud-value">30 / 30</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Total Score</span>
+        <span id="hud-total" class="hud-value">0 / 150</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Code Attempts Left</span>
+        <span id="hud-attempts" class="hud-value">3</span>
+      </div>
+    </header>
+
+    <!-- ============ SCREEN 1: WELCOME ============ -->
+    <section id="screen-welcome" class="screen active">
+      <div class="welcome-content">
+        <h1 class="game-title">The Locked Lab</h1>
+        <h2 class="game-subtitle">Gait Analysis Escape Room</h2>
+        <p class="welcome-tagline">Five rooms. Twenty minutes. One patient depending on you.</p>
+        <button id="btn-start" class="btn btn-primary btn-large">Start</button>
+      </div>
+    </section>
+
+    <!-- ============ SCREEN 2: STORY ============ -->
+    <section id="screen-story" class="screen">
+      <div id="story-stage">
+
+        <!-- Visual effect layers (controlled by story.js) -->
+        <div id="fx-blackout" class="fx-layer"></div>
+        <div id="fx-red-alert" class="fx-layer"></div>
+        <div id="fx-green" class="fx-layer"></div>
+        <div id="fx-doors" class="fx-layer">
+          <div class="door door-left"></div>
+          <div class="door door-right"></div>
+          <div class="door-lock-label">LOCKED</div>
+        </div>
+
+        <!-- Scene title (e.g. "Inside the Clinic - 9:00 PM") -->
+        <div id="story-scene-title"></div>
+
+        <!-- Computer screen where the doctor appears -->
+        <div id="doctor-panel" class="hidden">
+          <div class="doctor-label">Responsible Doctor</div>
+          <p id="doctor-text"></p>
+        </div>
+
+        <!-- The five characters (art is added with CSS later) -->
+        <div id="story-characters">
+          <div class="character" data-character="nour">
+            <div class="character-art"></div>
+            <span class="character-name">Nour</span>
+          </div>
+          <div class="character" data-character="joumana">
+            <div class="character-art"></div>
+            <span class="character-name">Joumana</span>
+          </div>
+          <div class="character" data-character="noureen">
+            <div class="character-art"></div>
+            <span class="character-name">Noureen</span>
+          </div>
+          <div class="character" data-character="nadeen">
+            <div class="character-art"></div>
+            <span class="character-name">Nadeen</span>
+          </div>
+          <div class="character" data-character="nada">
+            <div class="character-art"></div>
+            <span class="character-name">Nada</span>
+          </div>
+        </div>
+
+        <!-- Dialogue box -->
+        <div id="dialogue-box">
+          <div id="dialogue-speaker"></div>
+          <p id="dialogue-text"></p>
+          <button id="btn-story-next" class="btn btn-primary">Next</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ SCREEN 3: TEAM CREATION ============ -->
+    <section id="screen-team" class="screen">
+      <div class="team-content">
+        <h2>Create Your Team</h2>
+        <p>Enter your team name to begin the mission. Your 20-minute countdown starts as soon as you click the button.</p>
+
+        <label for="team-name" class="field-label">Team name</label>
+        <input id="team-name" type="text" maxlength="30" placeholder="Enter your team name" autocomplete="off">
+        <p id="team-error" class="error-text hidden">Please enter a team name.</p>
+
+        <button id="btn-start-mission" class="btn btn-primary btn-large">Start Mission</button>
+      </div>
+    </section>
+
+    <!-- ============ SCREEN 4: ROOM ============ -->
+    <section id="screen-room" class="screen">
+      <div class="room-wrapper">
+
+        <div class="room-header">
+          <span id="room-number" class="room-number">Room 1</span>
+          <h2 id="room-title" class="room-title"></h2>
+          <p id="room-instructions" class="room-instructions"></p>
+        </div>
+
+        <!-- The room's challenge is built here by room1.js ... room5.js -->
+        <div id="room-challenge"></div>
+
+        <div class="room-actions">
+          <button id="btn-finish-challenge" class="btn btn-primary">Finish Challenge &amp; Go to Keypad</button>
+        </div>
+
+        <!-- Keypad: appears after the challenge is finished.
+             The code is NOT shown to the team; they work it out themselves. -->
+        <div id="code-panel" class="hidden">
+          <h3>Door Keypad</h3>
+<p class="code-help">Your answers have been turned into a code. If you change an answer, the code updates. Press Unlock Door when you're ready.</p>          <input id="code-input" type="text" maxlength="20" placeholder="Code appears here" autocomplete="off">
+          <p id="code-message" class="code-message"></p>
+          <button id="btn-submit-code" class="btn btn-primary">Unlock Door</button>
+        </div>
+
+        <!-- Unlock animation overlay -->
+        <div id="unlock-overlay" class="hidden">
+          <div class="unlock-box">
+            <div class="unlock-icon">&#128275;</div>
+            <p id="unlock-text">Door unlocked!</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ SCREEN 5: VICTORY ============ -->
+    <section id="screen-victory" class="screen">
+      <div class="result-content result-victory">
+        <h1>Victory!</h1>
+        <p class="result-team">Team: <strong id="victory-team"></strong></p>
+        <p class="result-score">Final Score: <strong id="victory-score">0</strong> / 150</p>
+        <div class="doctor-message">
+          <div class="doctor-label">The Doctor's Message</div>
+          <p>Congratulations! You have successfully completed the Gait Escape Room.</p>
+          <p>The patient's future is safe. Never underestimate the power of teamwork and knowledge!</p>
+        </div>
+        <p class="result-note">The patient's report has been restored. WE DID IT!</p>
+        <button id="btn-play-again" class="btn btn-primary btn-large">Play Again</button>
+      </div>
+    </section>
+
+    <!-- ============ SCREEN 6: GAME OVER ============ -->
+    <section id="screen-gameover" class="screen">
+      <div class="result-content result-gameover">
+        <h1>Game Over</h1>
+        <p class="result-note">Mission failed. The patient's report has been permanently deleted.</p>
+        <p id="gameover-reason" class="result-reason"></p>
+        <button id="btn-restart" class="btn btn-danger btn-large">Restart Game</button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Scripts. app.js must come first (it creates the shared game state). -->
+  <script src="js/app.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/codes.js"></script>
+  <script src="js/story.js"></script>
+  <script src="js/team.js"></script>
+  <script src="js/rooms/room1.js"></script>
+  <script src="js/rooms/room2.js"></script>
+  <script src="js/rooms/room3.js"></script>
+  <script src="js/rooms/room4.js"></script>
+  <script src="js/rooms/room5.js"></script>
+</body>
+</html>
